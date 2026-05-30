@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Tools Universe — The Ultimate AI Directory</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* ===== RESET & BASE ===== */
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a0a1a;
+            color: #e0e0e0;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        a { text-decoration: none; color: inherit; }
+        img { max-width: 100%; display: block; }
+        
+        /* ===== SCROLLBAR ===== */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0a0a1a; }
+        ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #6C63FF, #00D4FF); border-radius: 10px; }
+
+        /* ===== ANIMATED BACKGROUND ===== */
+        .bg-animation {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1; overflow: hidden;
+        }
+        .bg-animation::before {
+            content: ''; position: absolute; width: 600px; height: 600px;
+            background: radial-gradient(circle, rgba(108,99,255,0.15), transparent 70%);
+            top: -100px; right: -100px; animation: float1 15s ease-in-out infinite;
+        }
+        .bg-animation::after {
+            content: ''; position: absolute; width: 500px; height: 500px;
+            background: radial-gradient(circle, rgba(0,212,255,0.1), transparent 70%);
+            bottom: -100px; left: -100px; animation: float2 18s ease-in-out infinite;
+        }
+        @keyframes float1 {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(-100px, 100px) scale(1.2); }
+        }
+        @keyframes float2 {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(100px, -80px) scale(1.1); }
+        }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            background: rgba(10, 10, 26, 0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(108, 99, 255, 0.2);
+            padding: 0 40px; height: 70px;
+            display: flex; align-items: center; justify-content: space-between;
+            transition: all 0.3s;
+        }
+        .navbar.scrolled { background: rgba(10, 10, 26, 0.95); box-shadow: 0 4px 30px rgba(0,0,0,0.3); }
+        .nav-logo {
+            font-size: 1.5rem; font-weight: 800;
+            background: linear-gradient(135deg, #6C63FF, #00D4FF);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            display: flex; align-items: center; gap: 10px;
+        }
+        .nav-logo i { font-size: 1.8rem; }
+        .nav-links { display: flex; gap: 30px; align-items: center; }
+        .nav-links a {
+            font-size: 0.9rem; font-weight: 500; color: #aaa;
+            transition: color 0.3s; position: relative;
+        }
+        .nav-links a:hover { color: #fff; }
+        .nav-links a::after {
+            content: ''; position: absolute; bottom: -5px; left: 0;
+            width: 0; height: 2px;
+            background: linear-gradient(90deg, #6C63FF, #00D4FF);
+            transition: width 0.3s;
+        }
+        .nav-links a:hover::after { width: 100%; }
+        .nav-cta {
+            padding: 10px 24px; border-radius: 50px;
+            background: linear-gradient(135deg, #6C63FF, #00D4FF);
+            color: #fff !important; font-weight: 600; font-size: 0.85rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .nav-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(108,99,255,0.4); }
+        .nav-cta::after { display: none !important; }
+        .mobile-menu { display: none; font-size: 1.5rem; cursor: pointer; color: #fff; }
+
+        /* ===== HERO ===== */
+        .hero {
+            min-height: 100vh; display: flex; align-items: center; justify-content: center;
+            text-align: center; padding: 120px 20px 80px;
+            position: relative; overflow: hidden;
+        }
+        .hero-content { max-width: 800px; position: relative; z-index: 2; }
+        .hero-badge {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 8px 20px; border-radius: 50px;
+            background: rgba(108,99,255,0.15); border: 1px solid rgba(108,99,255,0.3);
+            font-size: 0.85rem; color: #6C63FF; font-weight: 600;
+            margin-bottom: 24px; animation: fadeInUp 0.8s;
+        }
+        .hero-badge .pulse {
+            width: 8px; height: 8px; border-radius: 50%;
+            background: #00D4FF; animation: pulse 2s ease-in-out infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.5); }
+        }
+        .hero h1 {
+            font-size: 3.5rem; font-weight: 900; line-height: 1.15;
+            margin-bottom: 20px; animation: fadeInUp 0.8s 0.2s both;
+        }
+        .hero h1 span {
+            background: linear-gradient(135deg, #6C63FF, #00D4FF, #FF6B9D);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .hero p {
+            font-size: 1.15rem; color: #888; max-width: 600px; margin: 0 auto 36px;
+            animation: fadeInUp 0.8s 0.4s both;
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===== SEARCH ===== */
+        .search-container {
+            max-width: 600px; margin: 0 auto; position: relative;
+            animation: fadeInUp 0.8s 0.6s both;
+        }
+        .search-container input {
+            width: 100%; padding: 18px 60px 18px 24px;
+            border-radius: 16px; border: 1px solid rgba(108,99,255,0.3);
+            background: rgba(255,255,255,0.05); color: #fff;
+            font-size: 1rem; outline: none;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+        .search-container input:focus {
+            border-color: #6C63FF;
+            box-shadow: 0 0 30px rgba(108,99,255,0.2);
+        }
+        .search-container input::placeholder { color: #555; }
+        .search-container .search-icon {
+            position: absolute; right: 20px; top: 50%; transform: translateY(-50%);
+            color: #6C63FF; font-size: 1.2rem;
+        }
+
+        /* ===== STATS ===== */
+        .stats {
+            display: flex; justify-content: center; gap: 60px;
+            margin-top: 50px; animation: fadeInUp 0.8s 0.8s both;
+        }
+        .stat-item { text-align: center; }
+        .stat-number {
+            font-size: 2.2rem; font-weight: 800;
+            background: linear-gradient(135deg, #6C63FF, #00D4FF);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .stat-label { font-size: 0.85rem; color: #666; margin-top: 4px; }
+
+        /* ===== SECTION ===== */
+        .section { padding: 80px 40px; max-width: 1400px; margin: 0 auto; }
+        .section-header { text-align: center; margin-bottom: 50px; }
+        .section-header h2 {
+            font-size: 2.5rem; font-weight: 800; margin-bottom: 12px;
+        }
+        .section-header h2 span {
+            background: linear-gradient(135deg, #6C63FF, #00D4FF);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .section-header p { color: #777; font-size: 1.05rem; max-width: 600px; margin: 0 auto; }
+
+        /* ===== CATEGORY FILTER ===== */
+        .category-filter {
+            display: flex; flex-wrap: wrap; justify-content: center; gap: 12px;
+            margin-bottom: 50px;
+        }
+        .filter-btn {
+            padding: 10px 24px; border-radius: 50px;
+            background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+            color: #aaa; font-size: 0.85rem; font-weight: 500;
+            cursor: pointer; transition: all 0.3s;
+            display: flex; align-items: center; gap: 8px;
+        }
+        .filter-btn:hover, .filter-btn.active {
+            background: linear-gradient(135deg, #6C63FF, #00D4FF);
+            color: #fff; border-color: transparent;
+            box-shadow: 0 4px 20px rgba(108,99,255,0.3);
+        }
+        .filter-btn i { font-size: 0.9rem; }
+
+        /* ===== CATEGORY SECTION ===== */
+        .category-section {
+            margin-bottom: 60px; padding-top: 20px;
+        }
+        .category-title {
+            display: flex; align-items: center; gap: 12px;
+            margin-bottom: 30px; padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+        .category-icon {
+            width: 48px; height: 48px; border-radius: 14px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.3rem; color: #fff;
+        }
+        .category-title h3 { font-size: 1.5rem; font-weight: 700; }
+        .category-title .count {
+            margin-left: auto; padding: 4px 14px; border-radius: 50px;
+            background: rgba(108,99,255,0.15); color: #6C63FF;
+            font-size: 0.8rem; font-weight: 600;
+        }
+
+        /* ===== TOOL CARDS ===== */
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 20px;
+        }
+        .tool-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 16px; padding: 24px;
+            transition: all 0.3s; position: relative; overflow: hidden;
+            cursor: pointer;
+        }
+        .tool-card::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0;
+            height: 3px; background: linear-gradient(90deg, var(--accent, #6C63FF), var(--accent2, #00D4FF));
+            opacity: 0; transition: opacity 0.3s;
+        }
+        .tool-card:hover {
+            border-color: rgba(108,99,255,0.3);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+        }
+        .tool-card:hover::before { opacity: 1; }
+        .tool-card-header { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+        .tool-logo {
+            width: 48px; height: 48px; border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.4rem; font-weight: 700; color: #fff;
+            flex-shrink: 0;
+        }
+        .tool-info h4 { font-size: 1.05rem; font-weight: 700; color: #fff; }
+        .tool-info .tool-tagline { font-size: 0.8rem; color: #888; }
+        .tool-card p {
+            font-size: 0.88rem; color: #999; line-height: 1.6;
+            margin-bottom: 16px; min-height: 44px;
+        }
+        .tool-card-footer { display: flex; justify-content: space-between; align-items: center; }
+        .tool-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+        .tool-tag {
+            padding: 4px 10px; border-radius: 6px;
+            background: rgba(108,99,255,0.1); color: #6C63FF;
+            font-size: 0.72rem; font-weight: 600;
+        }
+        .tool-pricing {
+            font-size: 0.78rem; font-weight: 600; padding: 4px 12px;
+            border-radius: 6px;
+        }
+        .pricing-free { background: rgba(0,200,83,0.1); color: #00c853; }
+        .pricing-freemium { background: rgba(255,171,0,0.1); color: #ffab00; }
+        .pricing-paid { background: rgba(255,82,82,0.1); color: #ff5252; }
+        .tool-link {
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 10px 20px; border-radius: 10px;
+            background: linear-gradient(135deg, var(--accent, #6C63FF), var(--accent2, #00D4FF));
+            color: #fff; font-size: 0.82rem; font-weight: 600;
+            margin-top: 16px; transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .tool-link:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(108,99,255,0.4); }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            border-top: 1px solid rgba(255,255,255,0.06);
+            padding: 60px 40px 30px; text-align: center;
+        }
+        .footer-grid {
+            max-width: 1200px; margin: 0 auto;
+            display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px;
+            text-align: left; margin-bottom: 40px;
+        }
+        .footer-col h4 {
+            font-size: 0.9rem; font-weight: 700; margin-bottom: 16px;
+            background: linear-gradient(135deg, #6C63FF, #00D4FF);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .footer-col a {
+            display: block; color: #666; font-size: 0.85rem; padding: 4px 0;
+            transition: color 0.3s;
+        }
+        .footer-col a:hover { color: #fff; }
+        .footer-bottom { color: #444; font-size: 0.8rem; }
+        .footer-bottom span {
+            background: linear-gradient(135deg, #6C63FF, #00D4FF);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            font-weight: 700;
+        }
+
+        /* ===== BACK TO TOP ===== */
+        .back-to-top {
+            position: fixed; bottom: 30px; right: 30px;
+            width: 50px; height: 50px; border-radius: 50%;
+            background: linear-gradient(135deg, #6C63FF, #00D4FF);
+            display: flex; align-items: center; justify-content: center;
+            color: #fff; font-size: 1.2rem; cursor: pointer;
+            opacity: 0; visibility: hidden; transition: all 0.3s;
+            box-shadow: 0 4px 20px rgba(108,99,255,0.4);
+            z-index: 999;
+        }
+        .back-to-top.visible { opacity: 1; visibility: visible; }
+        .back-to-top:hover { transform: translateY(-4px); }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .navbar { padding: 0 20px; }
+            .nav-links { display: none; }
+            .mobile-menu { display: block; }
+            .hero h1 { font-size: 2.2rem; }
+            .hero p { font-size: 1rem; }
+            .stats { gap: 30px; flex-wrap: wrap; }
+            .stat-number { font-size: 1.6rem; }
+            .section { padding: 50px 20px; }
+            .section-header h2 { font-size: 1.8rem; }
+            .tools-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        /* ===== CATEGORY COLORS ===== */
+        .cat-chatbot { background: linear-gradient(135deg, #6C63FF, #8B5CF6); }
+        .cat-writing { background: linear-gradient(135deg, #00D4FF, #0EA5E9); }
+        .cat-image { background: linear-gradient(135deg, #FF6B9D, #F43F5E); }
+        .cat-video { background: linear-gradient(135deg, #FF8C00, #F59E0B); }
+        .cat-audio { background: linear-gradient(135deg, #10B981, #059669); }
+        .cat-coding { background: linear-gradient(135deg, #3B82F6, #2563EB); }
+        .cat-marketing { background: linear-gradient(135deg, #EC4899, #DB2777); }
+        .cat-productivity { background: linear-gradient(135deg, #8B5CF6, #7C3AED); }
+        .cat-research { background: linear-gradient(135deg, #14B8A6, #0D9488); }
+        .cat-design { background: linear-gradient(135deg, #F97316, #EA580C); }
+        .cat-business { background: linear-gradient(135deg, #6366F1, #4F46E5); }
+        .cat-education { background: linear-gradient(135deg, #22D3EE, #06B6D4); }
+
+        /* ===== HIDDEN ===== */
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+
+<div class="bg-animation"></div>
+
+<!-- ========== NAVBAR ========== -->
+<nav class="navbar" id="navbar">
+    <div class="nav-logo"><i class="fas fa-brain"></i> AI Tools Universe</div>
+    <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#tools">All Tools</a>
+        <a href="#chatbots">Chatbots</a>
+        <a href="#writing">Writing</a>
+        <a href="#image">Image</a>
+        <a href="#video">Video</a>
+        <a href="#coding">Coding</a>
+        <a href="#footer" class="nav-cta"><i class="fas fa-rocket"></i> Explore All</a>
+    </div>
+    <div class="mobile-menu" onclick="document.querySelector('.nav-links').classList.toggle('mobile-open')">
+        <i class="fas fa-bars"></i>
+    </div>
+</nav>
+
+<!-- ========== HERO ========== -->
+<section class="hero" id="home">
+    <div class="hero-content">
+        <div class="hero-badge"><div class="pulse"></div> Updated for 2025 — 100+ Tools</div>
+        <h1>Discover Every <span>AI Tool</span> You'll Ever Need</h1>
+        <p>The world's most comprehensive AI tools directory. Browse 12 categories, compare features, and access every tool instantly — all in one place.</p>
+        
+        <div class="search-container">
+            <input type="text" id="searchInput" placeholder="Search AI tools... (e.g., ChatGPT, Midjourney, Cursor)" oninput="filterTools()">
+            <i class="fas fa-search search-icon"></i>
+        </div>
+
+        <div class="stats">
+            <div class="stat-item"><div class="stat-number">100+</div><div class="stat-label">AI Tools</div></div>
+            <div class="stat-item"><div class="stat-number">12</div><div class="stat-label">Categories</div></div>
+            <div class="stat-item"><div class="stat-number">50+</div><div class="stat-label">Free Tools</div></div>
+            <div class="stat-item"><div class="stat-number">24/7</div><div class="stat-label">Access</div></div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== TOOLS SECTION ========== -->
+<section class="section" id="tools">
+    <div class="section-header">
+        <h2>Browse by <span>Category</span></h2>
+        <p>Explore the most powerful AI tools organized by what they do best</p>
+    </div>
+
+    <!-- Category Filter Buttons -->
+    <div class="category-filter" id="categoryFilter">
+        <button class="filter-btn active" onclick="showCategory('all')"><i class="fas fa-th"></i> All Tools</button>
+        <button class="filter-btn" onclick="showCategory('chatbots')"><i class="fas fa-robot"></i> AI Chatbots</button>
+        <button class="filter-btn" onclick="showCategory('writing')"><i class="fas fa-pen-fancy"></i> Writing</button>
+        <button class="filter-btn" onclick="showCategory('image')"><i class="fas fa-image"></i> Image</button>
+        <button class="filter-btn" onclick="showCategory('video')"><i class="fas fa-video"></i> Video</button>
+        <button class="filter-btn" onclick="showCategory('audio')"><i class="fas fa-music"></i> Audio</button>
+        <button class="filter-btn" onclick="showCategory('coding')"><i class="fas fa-code"></i> Coding</button>
+        <button class="filter-btn" onclick="showCategory('marketing')"><i class="fas fa-bullhorn"></i> Marketing</button>
+        <button class="filter-btn" onclick="showCategory('productivity')"><i class="fas fa-bolt"></i> Productivity</button>
+        <button class="filter-btn" onclick="showCategory('research')"><i class="fas fa-flask"></i> Research</button>
+        <button class="filter-btn" onclick="showCategory('design')"><i class="fas fa-palette"></i> Design</button>
+        <button class="filter-btn" onclick="showCategory('business')"><i class="fas fa-briefcase"></i> Business</button>
+        <button class="filter-btn" onclick="showCategory('education')"><i class="fas fa-graduation-cap"></i> Education</button>
+    </div>
+
+    <div id="toolsContainer"></div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer class="footer" id="footer">
+    <div class="footer-grid">
+        <div class="footer-col">
+            <h4>🧠 AI Categories</h4>
+            <a href="#chatbots">AI Chatbots</a>
+            <a href="#writing">AI Writing</a>
+            <a href="#image">AI Image</a>
+            <a href="#video">AI Video</a>
+            <a href="#audio">AI Audio</a>
+            <a href="#coding">AI Coding</a>
+        </div>
+        <div class="footer-col">
+            <h4>🚀 More Categories</h4>
+            <a href="#marketing">AI Marketing</a>
+            <a href="#productivity">AI Productivity</a>
+            <a href="#research">AI Research</a>
+            <a href="#design">AI Design</a>
+            <a href="#business">AI Business</a>
+            <a href="#education">AI Education</a>
+        </div>
+        <div class="footer-col">
+            <h4>⭐ Top Tools</h4>
+            <a href="https://chat.openai.com" target="_blank">ChatGPT</a>
+            <a href="https://claude.ai" target="_blank">Claude</a>
+            <a href="https://midjourney.com" target="_blank">Midjourney</a>
+            <a href="https://cursor.com" target="_blank">Cursor</a>
+            <a href="https://www.jasper.ai" target="_blank">Jasper</a>
+            <a href="https://runwayml.com" target="_blank">Runway</a>
+        </div>
+        <div class="footer-col">
+            <h4>📬 Stay Updated</h4>
+            <a href="#">About Us</a>
+            <a href="#">Submit a Tool</a>
+            <a href="#">Newsletter</a>
+            <a href="#">Contact</a>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>© 2025 <span>AI Tools Universe</span> — The World's Largest AI Tools Directory. All rights reserved.</p>
+    </div>
+</footer>
+
+<!-- Back to Top -->
+<div class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+    <i class="fas fa-arrow-up"></i>
+</div>
+
+<script>
+// ===== TOOL DATABASE =====
+const toolsDB = [
+    // ========== 1. AI CHATBOTS ==========
+    { name:"ChatGPT", tagline:"OpenAI", desc:"The world's most popular AI chatbot. Conversational AI for writing, analysis, coding, and creative tasks.", cat:"chatbots", tags:["Conversational","Multimodal"], pricing:"Freemium", url:"https://chat.openai.com", icon:"fas fa-comments", color:"#10A37F" },
+    { name:"Claude", tagline:"Anthropic", desc:"Advanced AI assistant excelling at long documents, coding, and nuanced reasoning with 200K context.", cat:"chatbots", tags:["Reasoning","Long Context"], pricing:"Freemium", url:"https://claude.ai", icon:"fas fa-feather", color:"#D97706" },
+    { name:"Gemini", tagline:"Google", desc:"Google's multimodal AI. Deep research, code execution, image understanding, and Google integration.", cat:"chatbots", tags:["Multimodal","Research"], pricing:"Freemium", url:"https://gemini.google.com", icon:"fas fa-gem", color:"#4285F4" },
+    { name:"Microsoft Copilot", tagline:"Microsoft", desc:"AI-powered assistant integrated into Windows, Edge, and Microsoft 365 for everyday productivity.", cat:"chatbots", tags:["Productivity","Search"], pricing:"Free", url:"https://copilot.microsoft.com", icon:"fas fa-windows", color:"#0078D4" },
+    { name:"Perplexity AI", tagline:"Perplexity", desc:"AI-powered search engine that provides cited, real-time answers from the web.", cat:"chatbots", tags:["Search","Citations"], pricing:"Freemium", url:"https://www.perplexity.ai", icon:"fas fa-search", color:"#20808D" },
+    { name:"Grok", tagline:"xAI", desc:"Elon Musk's AI with real-time X (Twitter) data access and unfiltered responses.", cat:"chatbots", tags:["Real-time","Unfiltered"], pricing:"Paid", url:"https://grok.x.ai", icon:"fas fa-bolt-lightning", color:"#1DA1F2" },
+    { name:"DeepSeek", tagline:"DeepSeek", desc:"Open-source AI with powerful reasoning, coding, and math capabilities rivaling top models.", cat:"chatbots", tags:["Open Source","Reasoning"], pricing:"Free", url:"https://chat.deepseek.com", icon:"fas fa-magnifying-glass-chart", color:"#4F46E5" },
+    { name:"Poe", tagline:"Quora", desc:"Access multiple AI chatbots (GPT-4, Claude, Llama) from one unified platform.", cat:"chatbots", tags:["Multi-Model","Aggregator"], pricing:"Freemium", url:"https://poe.com", icon:"fas fa-layer-group", color:"#6366F1" },
+
+    // ========== 2. AI WRITING ==========
+    { name:"Jasper", tagline:"Jasper AI", desc:"Enterprise AI marketing platform with brand voice, campaign workflows, and 100+ AI agents.", cat:"writing", tags:["Marketing","Brand Voice"], pricing:"Paid", url:"https://www.jasper.ai", icon:"fas fa-wand-magic-sparkles", color:"#FF6B6B" },
+    { name:"Copy.ai", tagline:"Copy AI", desc:"AI-powered copywriting and workflow automation for sales, marketing, and content teams.", cat:"writing", tags:["Copywriting","Automation"], pricing:"Freemium", url:"https://www.copy.ai", icon:"fas fa-copy", color:"#7C3AED" },
+    { name:"Writesonic", tagline:"Writesonic", desc:"AI writing tool for SEO content, blog posts, and ad copy with built-in search optimization.", cat:"writing", tags:["SEO","Content"], pricing:"Freemium", url:"https://writesonic.com", icon:"fas fa-pen-nib", color:"#6366F1" },
+    { name:"Rytr", tagline:"Rytr", desc:"Affordable AI writing assistant with 40+ templates for blogs, emails, and social media.", cat:"writing", tags:["Budget","Templates"], pricing:"Freemium", url:"https://rytr.me", icon:"fas fa-pencil", color:"#6D28D9" },
+    { name:"Sudowrite", tagline:"Sudowrite", desc:"AI writing tool built for fiction writers with story engine, brainstorm, and character tools.", cat:"writing", tags:["Fiction","Creative"], pricing:"Paid", url:"https://www.sudowrite.com", icon:"fas fa-book-open", color:"#EC4899" },
+    { name:"Grammarly", tagline:"Grammarly", desc:"AI-powered writing assistant for grammar, tone, clarity, and full-paragraph rewriting.", cat:"writing", tags:["Grammar","Editing"], pricing:"Freemium", url:"https://www.grammarly.com", icon:"fas fa-spell-check", color:"#15C39A" },
+    { name:"Notion AI", tagline:"Notion", desc:"AI writing and brainstorming assistant built into Notion's all-in-one workspace.", cat:"writing", tags:["Notes","Workspace"], pricing:"Paid", url:"https://www.notion.so/product/ai", icon:"fas fa-cube", color:"#000" },
+    { name:"QuillBot", tagline:"QuillBot", desc:"AI paraphrasing tool for rewriting, summarizing, and improving text with multiple modes.", cat:"writing", tags:["Paraphrase","Summarize"], pricing:"Freemium", url:"https://quillbot.com", icon:"fas fa-feather-pointed", color:"#18A661" },
+
+    // ========== 3. AI IMAGE ==========
+    { name:"Midjourney", tagline:"Midjourney", desc:"Industry-leading AI art generator known for stunning, artistic image creation from text prompts.", cat:"image", tags:["Art","Creative"], pricing:"Paid", url:"https://www.midjourney.com", icon:"fas fa-paintbrush", color:"#7C3AED" },
+    { name:"DALL·E 3", tagline:"OpenAI", desc:"OpenAI's image generator with exceptional prompt understanding, now integrated into ChatGPT.", cat:"image", tags:["Text-to-Image","Integrated"], pricing:"Paid", url:"https://openai.com/dall-e-3", icon:"fas fa-image", color:"#10A37F" },
+    { name:"Stable Diffusion", tagline:"Stability AI", desc:"Open-source image generation model. Run locally or via cloud. Highly customizable.", cat:"image", tags:["Open Source","Customizable"], pricing:"Free", url:"https://stability.ai", icon:"fas fa-mountain-sun", color:"#8B5CF6" },
+    { name:"Adobe Firefly", tagline:"Adobe", desc:"Commercially safe AI image generation trained on licensed Adobe Stock content.", cat:"image", tags:["Commercial","Safe"], pricing:"Freemium", url:"https://firefly.adobe.com", icon:"fas fa-fire", color:"#FF0000" },
+    { name:"Leonardo AI", tagline:"Leonardo", desc:"AI image generation platform with fine-tuned models, real-time canvas, and motion tools.", cat:"image", tags:["Models","Canvas"], pricing:"Freemium", url:"https://leonardo.ai", icon:"fas fa-palette", color:"#8B5CF6" },
+    { name:"Ideogram", tagline:"Ideogram", desc:"AI image generator excelling at accurate text rendering within generated images.", cat:"image", tags:["Text-in-Image","Precise"], pricing:"Freemium", url:"https://ideogram.ai", icon:"fas fa-font", color:"#6C63FF" },
+    { name:"Flux", tagline:"Black Forest Labs", desc:"State-of-the-art open image model with exceptional quality and prompt adherence.", cat:"image", tags:["Open","Quality"], pricing:"Freemium", url:"https://blackforestlabs.ai", icon:"fas fa-bolt", color:"#1D4ED8" },
+    { name:"Canva AI", tagline:"Canva", desc:"AI-powered design features inside Canva — text-to-image, magic edit, background removal.", cat:"image", tags:["Design","Easy"], pricing:"Freemium", url:"https://www.canva.com/ai-image-generator/", icon:"fas fa-crop-simple", color:"#00C4CC" },
+
+    // ========== 4. AI VIDEO ==========
+    { name:"Runway", tagline:"Runway ML", desc:"Leading AI video creation suite with Gen-3 model, multi-modal generation, and pro editing tools.", cat:"video", tags:["Gen AI","Pro Editing"], pricing:"Freemium", url:"https://runwayml.com", icon:"fas fa-clapperboard", color:"#6C63FF" },
+    { name:"Synthesia", tagline:"Synthesia", desc:"Create AI avatar videos in 140+ languages. No camera needed. Enterprise-grade quality.", cat:"video", tags:["Avatars","Enterprise"], pricing:"Paid", url:"https://www.synthesia.io", icon:"fas fa-user-tie", color:"#5B21B6" },
+    { name:"HeyGen", tagline:"HeyGen", desc:"AI video platform with realistic avatars, lip-sync, translation, and interactive LiveAvatar.", cat:"video", tags:["Avatars","Translation"], pricing:"Freemium", url:"https://www.heygen.com", icon:"fas fa-video", color:"#7C3AED" },
+    { name:"Descript", tagline:"Descript", desc:"Edit video by editing the transcript. AI-powered overdub, filler word removal, and screen recording.", cat:"video", tags:["Editing","Transcription"], pricing:"Freemium", url:"https://www.descript.com", icon:"fas fa-file-video", color:"#3B82F6" },
+    { name:"Luma Dream Machine", tagline:"Luma AI", desc:"Physics-driven AI video generator with natural motion and realistic lighting effects.", cat:"video", tags:["Realism","Physics"], pricing:"Freemium", url:"https://lumalabs.ai", icon:"fas fa-wand-sparkles", color:"#F59E0B" },
+    { name:"Google Veo", tagline:"Google", desc:"Google's film-grade AI video model with audio generation, lip-sync, and 4K output.", cat:"video", tags:["Cinematic","4K"], pricing:"Freemium", url:"https://deepmind.google/technologies/veo/", icon:"fab fa-google", color:"#4285F4" },
+    { name:"Kling", tagline:"Kuaishou", desc:"Affordable AI video generator with gritty realism and creative effect prompts.", cat:"video", tags:["Affordable","Realistic"], pricing:"Freemium", url:"https://www.klingai.com", icon:"fas fa-film", color:"#EC4899" },
+    { name:"OpusClip", tagline:"OpusClip", desc:"AI tool that auto-clips viral moments from long-form video for social media repurposing.", cat:"video", tags:["Clips","Social Media"], pricing:"Freemium", url:"https://www.opus.pro", icon:"fas fa-scissors", color:"#8B5CF6" },
+    { name:"InVideo AI", tagline:"InVideo", desc:"Create complete social media videos from a text prompt with AI narration and stock footage.", cat:"video", tags:["Social","Text-to-Video"], pricing:"Freemium", url:"https://invideo.io", icon:"fas fa-photo-film", color:"#14B8A6" },
+
+    // ========== 5. AI AUDIO ==========
+    { name:"ElevenLabs", tagline:"ElevenLabs", desc:"State-of-the-art AI voice synthesis. Clone voices, generate speech in 30+ languages.", cat:"audio", tags:["Voice Cloning","TTS"], pricing:"Freemium", url:"https://elevenlabs.io", icon:"fas fa-microphone", color:"#000" },
+    { name:"Murf AI", tagline:"Murf", desc:"AI voice generator with 120+ realistic voices for videos, presentations, and e-learning.", cat:"audio", tags:["Voiceover","Studio"], pricing:"Freemium", url:"https://murf.ai", icon:"fas fa-headphones", color:"#6C63FF" },
+    { name:"Suno", tagline:"Suno AI", desc:"Create complete songs with vocals and instruments from text prompts. No music experience needed.", cat:"audio", tags:["Music","Songs"], pricing:"Freemium", url:"https://suno.com", icon:"fas fa-music", color:"#FF6B6B" },
+    { name:"Udio", tagline:"Udio", desc:"AI music generation platform creating high-quality songs across all genres from text prompts.", cat:"audio", tags:["Music","Genres"], pricing:"Freemium", url:"https://www.udio.com", icon:"fas fa-guitar", color:"#8B5CF6" },
+    { name:"Otter.ai", tagline:"Otter", desc:"AI meeting assistant that transcribes, summarizes, and generates action items from meetings.", cat:"audio", tags:["Transcription","Meetings"], pricing:"Freemium", url:"https://otter.ai", icon:"fas fa-file-lines", color:"#3B82F6" },
+    { name:"Speechify", tagline:"Speechify", desc:"Text-to-speech app that reads any text aloud with natural AI voices. Great for learning.", cat:"audio", tags:["TTS","Reader"], pricing:"Freemium", url:"https://speechify.com", icon:"fas fa-volume-high", color:"#2563EB" },
+    { name:"AIVA", tagline:"AIVA", desc:"AI music composer that creates emotional soundtrack music for videos, games, and ads.", cat:"audio", tags:["Soundtrack","Composer"], pricing:"Freemium", url:"https://www.aiva.ai", icon:"fas fa-record-vinyl", color:"#7C3AED" },
+    { name:"Descript Audio", tagline:"Descript", desc:"AI-powered podcast editing with filler word removal, studio sound, and voice overdub.", cat:"audio", tags:["Podcast","Editing"], pricing:"Freemium", url:"https://www.descript.com", icon:"fas fa-podcast", color:"#10B981" },
+
+    // ========== 6. AI CODING ==========
+    { name:"GitHub Copilot", tagline:"GitHub", desc:"The most popular AI coding assistant. Autocomplete, chat, code review, and autonomous agents.", cat:"coding", tags:["Autocomplete","IDE"], pricing:"Freemium", url:"https://github.com/features/copilot", icon:"fab fa-github", color:"#000" },
+    { name:"Cursor", tagline:"Cursor AI", desc:"AI-first code editor with deep codebase understanding, Composer agent, and multi-file editing.", cat:"coding", tags:["IDE","Agent"], pricing:"Freemium", url:"https://cursor.com", icon:"fas fa-terminal", color:"#000" },
+    { name:"Windsurf", tagline:"Codeium", desc:"AI coding assistant with Cascade agentic flows, 70+ language support, and privacy focus.", cat:"coding", tags:["Agent","Privacy"], pricing:"Freemium", url:"https://windsurf.com", icon:"fas fa-wind", color:"#09B6A2" },
+    { name:"Claude Code", tagline:"Anthropic", desc:"Terminal-based coding agent using Claude. Autonomous code generation, debugging, and refactoring.", cat:"coding", tags:["CLI","Autonomous"], pricing:"Paid", url:"https://docs.anthropic.com/en/docs/claude-code", icon:"fas fa-terminal", color:"#D97706" },
+    { name:"Replit", tagline:"Replit", desc:"Cloud IDE with AI assistant Ghostwriter. Code, collaborate, and deploy from your browser.", cat:"coding", tags:["Cloud IDE","Deploy"], pricing:"Freemium", url:"https://replit.com", icon:"fas fa-laptop-code", color:"#F26207" },
+    { name:"Tabnine", tagline:"Tabnine", desc:"AI code completion that runs locally. Privacy-first with support for all major IDEs.", cat:"coding", tags:["Privacy","Local"], pricing:"Freemium", url:"https://www.tabnine.com", icon:"fas fa-code", color:"#6C63FF" },
+    { name:"Bolt", tagline:"StackBlitz", desc:"Browser-based AI app builder. Describe an app in plain English and get a working prototype.", cat:"coding", tags:["No-Code","Prototype"], pricing:"Freemium", url:"https://bolt.new", icon:"fas fa-bolt", color:"#1389FD" },
+    { name:"OpenAI Codex", tagline:"OpenAI", desc:"Autonomous coding agent from OpenAI. Handles features, refactoring, and full pull requests.", cat:"coding", tags:["Agent","PR Automation"], pricing:"Paid", url:"https://openai.com/codex/", icon:"fas fa-robot", color:"#10A37F" },
+
+    // ========== 7. AI MARKETING ==========
+    { name:"HubSpot AI", tagline:"HubSpot", desc:"AI-powered CRM with content generation, email writing, chatbot builder, and lead scoring.", cat:"marketing", tags:["CRM","Automation"], pricing:"Freemium", url:"https://www.hubspot.com/artificial-intelligence", icon:"fas fa-bullseye", color:"#FF7A59" },
+    { name:"Surfer SEO", tagline:"Surfer", desc:"AI-powered SEO tool for content optimization, keyword research, and competitor analysis.", cat:"marketing", tags:["SEO","Content"], pricing:"Paid", url:"https://surferseo.com", icon:"fas fa-chart-line", color:"#5B54F0" },
+    { name:"Anyword", tagline:"Anyword", desc:"AI copywriting platform focused on performance marketing with engagement scoring and analytics.", cat:"marketing", tags:["Ads","Analytics"], pricing:"Paid", url:"https://anyword.com", icon:"fas fa-a", color:"#6C63FF" },
+    { name:"Frase.io", tagline:"Frase", desc:"AI content research and optimization tool for creating high-ranking SEO content.", cat:"marketing", tags:["SEO","Research"], pricing:"Paid", url:"https://www.frase.io", icon:"fas fa-magnifying-glass", color:"#3B82F6" },
+    { name:"Mailchimp AI", tagline:"Mailchimp", desc:"AI-powered email marketing with smart recommendations, content generation, and audience insights.", cat:"marketing", tags:["Email","Campaigns"], pricing:"Freemium", url:"https://mailchimp.com", icon:"fas fa-envelope", color:"#FFE01B" },
+    { name:"Hootsuite AI", tagline:"Hootsuite", desc:"AI social media management — schedule posts, generate captions, and analyze performance.", cat:"marketing", tags:["Social Media","Scheduling"], pricing:"Paid", url:"https://www.hootsuite.com", icon:"fas fa-share-nodes", color:"#000" },
+    { name:"AdCreative.ai", tagline:"AdCreative", desc:"AI ad creative generator that produces high-converting display, social, and video ad assets.", cat:"marketing", tags:["Ads","Creative"], pricing:"Paid", url:"https://www.adcreative.ai", icon:"fas fa-rectangle-ad", color:"#4F46E5" },
+    { name:"Buffer AI", tagline:"Buffer", desc:"AI-powered social media toolkit for creating, scheduling, and analyzing social content.", cat:"marketing", tags:["Social","Content"], pricing:"Freemium", url:"https://buffer.com", icon:"fas fa-layer-group", color:"#2C4BFF" },
+
+    // ========== 8. AI PRODUCTIVITY ==========
+    { name:"Zapier AI", tagline:"Zapier", desc:"Automate workflows between 7,000+ apps with AI-powered automation and custom chatbots.", cat:"productivity", tags:["Automation","Integration"], pricing:"Freemium", url:"https://zapier.com", icon:"fas fa-bolt", color:"#FF4A00" },
+    { name:"Notion AI", tagline:"Notion", desc:"AI workspace for notes, docs, wikis, and projects with built-in AI writing and organization.", cat:"productivity", tags:["Workspace","AI Writing"], pricing:"Freemium", url:"https://www.notion.so", icon:"fas fa-cube", color:"#000" },
+    { name:"Otter.ai", tagline:"Otter", desc:"AI transcription for meetings. Auto-joins calls, takes notes, assigns action items.", cat:"productivity", tags:["Meetings","Notes"], pricing:"Freemium", url:"https://otter.ai", icon:"fas fa-microphone-lines", color:"#3B82F6" },
+    { name:"Reclaim AI", tagline:"Reclaim", desc:"AI-powered calendar assistant that auto-schedules tasks, habits, and focus time.", cat:"productivity", tags:["Calendar","Scheduling"], pricing:"Freemium", url:"https://reclaim.ai", icon:"fas fa-calendar-check", color:"#4F46E5" },
+    { name:"Mem.ai", tagline:"Mem", desc:"AI-powered note-taking app that self-organizes your knowledge and surfaces relevant context.", cat:"productivity", tags:["Notes","Knowledge"], pricing:"Paid", url:"https://mem.ai", icon:"fas fa-brain", color:"#000" },
+    { name:"Taskade", tagline:"Taskade", desc:"AI-powered project management with mind maps, task lists, and real-time collaboration.", cat:"productivity", tags:["Projects","Collaboration"], pricing:"Freemium", url:"https://www.taskade.com", icon:"fas fa-list-check", color:"#6C63FF" },
+    { name:"Clickup AI", tagline:"ClickUp", desc:"All-in-one project management with AI writing, task automation, and smart summaries.", cat:"productivity", tags:["Projects","All-in-One"], pricing:"Freemium", url:"https://clickup.com", icon:"fas fa-check-circle", color:"#7B68EE" },
+    { name:"Superhuman", tagline:"Superhuman", desc:"The fastest email experience with AI writing, auto-categorization, and instant reply drafts.", cat:"productivity", tags:["Email","Speed"], pricing:"Paid", url:"https://superhuman.com", icon:"fas fa-envelope-open-text", color:"#6C63FF" },
+
+    // ========== 9. AI RESEARCH ==========
+    { name:"Consensus", tagline:"Consensus", desc:"AI search engine for scientific research. Find peer-reviewed papers with AI-powered summaries.", cat:"research", tags:["Science","Papers"], pricing:"Freemium", url:"https://consensus.app", icon:"fas fa-microscope", color:"#2563EB" },
+    { name:"Elicit", tagline:"Elicit", desc:"AI research assistant that automates literature reviews and extracts data from papers.", cat:"research", tags:["Literature Review","Data"], pricing:"Freemium", url:"https://elicit.com", icon:"fas fa-flask", color:"#6D28D9" },
+    { name:"Semantic Scholar", tagline:"AI2", desc:"AI-powered academic search engine by the Allen Institute with citation analysis and summaries.", cat:"research", tags:["Academic","Citations"], pricing:"Free", url:"https://www.semanticscholar.org", icon:"fas fa-book", color:"#1857B6" },
+    { name:"SciSpace", tagline:"SciSpace", desc:"AI tool for reading, understanding, and explaining complex research papers in simple language.", cat:"research", tags:["Explainer","Papers"], pricing:"Freemium", url:"https://typeset.io", icon:"fas fa-file-pdf", color:"#4F46E5" },
+    { name:"Scite.ai", tagline:"Scite", desc:"AI tool that shows how a scientific paper has been cited — supporting, contrasting, or mentioning.", cat:"research", tags:["Citations","Analysis"], pricing:"Paid", url:"https://scite.ai", icon:"fas fa-quote-left", color:"#14B8A6" },
+    { name:"NotebookLM", tagline:"Google", desc:"Google's AI-powered notebook that generates audio summaries and answers from your uploaded docs.", cat:"research", tags:["Documents","Audio Summary"], pricing:"Free", url:"https://notebooklm.google.com", icon:"fas fa-notebook", color:"#4285F4" },
+    { name:"Connected Papers", tagline:"Connected Papers", desc:"Visual tool to explore academic papers and find related works through graph visualization.", cat:"research", tags:["Graph","Discovery"], pricing:"Freemium", url:"https://www.connectedpapers.com", icon:"fas fa-diagram-project", color:"#059669" },
+
+    // ========== 10. AI DESIGN ==========
+    { name:"Figma AI", tagline:"Figma", desc:"AI features in Figma — auto-layout, content generation, smart select, and design suggestions.", cat:"design", tags:["UI/UX","Collaborative"], pricing:"Freemium", url:"https://www.figma.com", icon:"fab fa-figma", color:"#F24E1E" },
+    { name:"Framer AI", tagline:"Framer", desc:"AI-powered website builder. Describe your site and Framer generates a complete, responsive design.", cat:"design", tags:["Website","Builder"], pricing:"Freemium", url:"https://www.framer.com", icon:"fas fa-window-maximize", color:"#0055FF" },
+    { name:"Looka", tagline:"Looka", desc:"AI logo maker and brand kit generator. Create a professional logo in minutes.", cat:"design", tags:["Logo","Branding"], pricing:"Paid", url:"https://looka.com", icon:"fas fa-star", color:"#6C63FF" },
+    { name:"Khroma", tagline:"Khroma", desc:"AI color palette generator that learns your preferences and creates personalized palettes.", cat:"design", tags:["Colors","Palette"], pricing:"Free", url:"https://www.khroma.co", icon:"fas fa-swatchbook", color:"#EC4899" },
+    { name:"Uizard", tagline:"Uizard", desc:"AI-powered UI design tool. Turn sketches, screenshots, or text prompts into editable designs.", cat:"design", tags:["Prototype","UI"], pricing:"Freemium", url:"https://uizard.io", icon:"fas fa-object-group", color:"#6C63FF" },
+    { name:"Galileo AI", tagline:"Galileo", desc:"AI-powered design tool generating high-fidelity UI designs from text descriptions.", cat:"design", tags:["UI Design","Gen AI"], pricing:"Paid", url:"https://www.usegalileo.ai", icon:"fas fa-wand-sparkles", color:"#8B5CF6" },
+    { name:"Mokker AI", tagline:"Mokker", desc:"AI product photography tool. Replace backgrounds with professional studio-quality scenes.", cat:"design", tags:["Product Photos","Background"], pricing:"Freemium", url:"https://mokker.ai", icon:"fas fa-camera", color:"#F59E0B" },
+    { name:"Remove.bg", tagline:"Kaleido", desc:"Instantly remove image backgrounds with AI. Works with photos, products, and portraits.", cat:"design", tags:["Background","Remove"], pricing:"Freemium", url:"https://www.remove.bg", icon:"fas fa-eraser", color:"#2563EB" },
+
+    // ========== 11. AI BUSINESS ==========
+    { name:"Salesforce Einstein", tagline:"Salesforce", desc:"AI-powered CRM features: predictive analytics, automated insights, and AI-generated content.", cat:"business", tags:["CRM","Analytics"], pricing:"Paid", url:"https://www.salesforce.com/artificial-intelligence/", icon:"fas fa-cloud", color:"#00A1E0" },
+    { name:"Beautiful.ai", tagline:"Beautiful.ai", desc:"AI presentation maker that auto-designs slides as you add content. Smart templates and layouts.", cat:"business", tags:["Presentations","Design"], pricing:"Paid", url:"https://www.beautiful.ai", icon:"fas fa-chart-pie", color:"#4F46E5" },
+    { name:"Tome", tagline:"Tome", desc:"AI-powered storytelling tool for creating presentations, one-pagers, and pitch decks.", cat:"business", tags:["Pitch Decks","Storytelling"], pricing:"Freemium", url:"https://tome.app", icon:"fas fa-file-powerpoint", color:"#6C63FF" },
+    { name:"Fireflies.ai", tagline:"Fireflies", desc:"AI meeting assistant — auto-records, transcribes, summarizes, and tracks action items.", cat:"business", tags:["Meetings","CRM"], pricing:"Freemium", url:"https://fireflies.ai", icon:"fas fa-fire", color:"#6C63FF" },
+    { name:"Lavender AI", tagline:"Lavender", desc:"AI email coach for sales teams. Scores and improves emails to boost reply rates.", cat:"business", tags:["Sales Email","Coaching"], pricing:"Freemium", url:"https://www.lavender.ai", icon:"fas fa-envelope-circle-check", color:"#7C3AED" },
+    { name:"Clay", tagline:"Clay", desc:"AI-powered GTM platform for lead enrichment, outbound automation, and personalized outreach.", cat:"business", tags:["Leads","Enrichment"], pricing:"Paid", url:"https://www.clay.com", icon:"fas fa-database", color:"#3B82F6" },
+    { name:"Gamma", tagline:"Gamma", desc:"AI-powered tool for creating stunning presentations, documents, and web pages in seconds.", cat:"business", tags:["Presentations","Documents"], pricing:"Freemium", url:"https://gamma.app", icon:"fas fa-bolt", color:"#8B5CF6" },
+    { name:"Lex", tagline:"Lex", desc:"AI-enhanced word processor for professional writers with smart editing and clean interface.", cat:"business", tags:["Writing","Editing"], pricing:"Freemium", url:"https://lex.page", icon:"fas fa-align-left", color:"#000" },
+
+    // ========== 12. AI EDUCATION ==========
+    { name:"Khan Academy Khanmigo", tagline:"Khan Academy", desc:"AI tutor powered by GPT-4 that provides personalized learning and Socratic tutoring.", cat:"education", tags:["Tutor","K-12"], pricing:"Freemium", url:"https://www.khanacademy.org/khan-labs", icon:"fas fa-graduation-cap", color:"#14BF96" },
+    { name:"Duolingo Max", tagline:"Duolingo", desc:"AI-powered language learning with roleplay scenarios and detailed grammar explanations.", cat:"education", tags:["Language","Roleplay"], pricing:"Paid", url:"https://www.duolingo.com", icon:"fas fa-language", color:"#58CC02" },
+    { name:"Photomath", tagline:"Photomath", desc:"Snap a photo of a math problem and get step-by-step AI-powered solutions and explanations.", cat:"education", tags:["Math","Step-by-Step"], pricing:"Freemium", url:"https://photomath.com", icon:"fas fa-calculator", color:"#FF1744" },
+    { name:"Quizlet AI", tagline:"Quizlet", desc:"AI-powered study tool that generates flashcards, practice tests, and personalized study plans.", cat:"education", tags:["Flashcards","Study"], pricing:"Freemium", url:"https://quizlet.com", icon:"fas fa-cards-blank", color:"#4255FF" },
+    { name:"Coursera AI", tagline:"Coursera", desc:"AI-powered learning recommendations, personalized course paths, and certificate programs.", cat:"education", tags:["Courses","Certificates"], pricing:"Freemium", url:"https://www.coursera.org", icon:"fas fa-university", color:"#0056D2" },
+    { name:"Synthesia Learning", tagline:"Synthesia", desc:"Create AI training videos with avatars for corporate e-learning and employee onboarding.", cat:"education", tags:["Training","Videos"], pricing:"Paid", url:"https://www.synthesia.io", icon:"fas fa-chalkboard-teacher", color:"#5B21B6" },
+    { name:"Socratic by Google", tagline:"Google", desc:"Free AI homework helper. Take a photo of a question and get visual explanations.", cat:"education", tags:["Homework","Visual"], pricing:"Free", url:"https://socratic.org", icon:"fab fa-google", color:"#4285F4" },
+    { name:"Knowji", tagline:"Knowji", desc:"AI vocabulary learning app using spaced repetition and adaptive algorithms.", cat:"education", tags:["Vocabulary","Adaptive"], pricing:"Paid", url:"https://www.knowji.com", icon:"fas fa-spell-check", color:"#FF6B6B" },
+];
+
+// ===== CATEGORY META =====
+const categories = {
+    chatbots:      { title:"AI Chatbots & Assistants", icon:"fas fa-robot", class:"cat-chatbot", id:"chatbots" },
+    writing:       { title:"AI Writing Tools", icon:"fas fa-pen-fancy", class:"cat-writing", id:"writing" },
+    image:         { title:"AI Image Generation", icon:"fas fa-image", class:"cat-image", id:"image" },
+    video:         { title:"AI Video Creation", icon:"fas fa-video", class:"cat-video", id:"video" },
+    audio:         { title:"AI Audio & Music", icon:"fas fa-music", class:"cat-audio", id:"audio" },
+    coding:        { title:"AI Coding & Development", icon:"fas fa-code", class:"cat-coding", id:"coding" },
+    marketing:     { title:"AI Marketing & SEO", icon:"fas fa-bullhorn", class:"cat-marketing", id:"marketing" },
+    productivity:  { title:"AI Productivity", icon:"fas fa-bolt", class:"cat-productivity", id:"productivity" },
+    research:      { title:"AI Research & Science", icon:"fas fa-flask", class:"cat-research", id:"research" },
+    design:        { title:"AI Design & UI", icon:"fas fa-palette", class:"cat-design", id:"design" },
+    business:      { title:"AI Business & Sales", icon:"fas fa-briefcase", class:"cat-business", id:"business" },
+    education:     { title:"AI Education & Learning", icon:"fas fa-graduation-cap", class:"cat-education", id:"education" },
+};
+
+// ===== RENDER FUNCTIONS =====
+function createToolCard(tool) {
+    const pricingClass = tool.pricing === 'Free' ? 'pricing-free' : tool.pricing === 'Freemium' ? 'pricing-freemium' : 'pricing-paid';
+    return `
+        <div class="tool-card" data-category="${tool.cat}" data-name="${tool.name.toLowerCase()}" data-desc="${tool.desc.toLowerCase()}">
+            <div class="tool-card-header">
+                <div class="tool-logo" style="background:${tool.color}"><i class="${tool.icon}"></i></div>
+                <div class="tool-info">
+                    <h4>${tool.name}</h4>
+                    <div class="tool-tagline">${tool.tagline}</div>
+                </div>
+            </div>
+            <p>${tool.desc}</p>
+            <div class="tool-card-footer">
+                <div class="tool-tags">${tool.tags.map(t=>`<span class="tool-tag">${t}</span>`).join('')}</div>
+                <span class="tool-pricing ${pricingClass}">${tool.pricing}</span>
+            </div>
+            <a href="${tool.url}" target="_blank" rel="noopener" class="tool-link" style="--accent:${tool.color}">
+                Access Tool <i class="fas fa-arrow-up-right-from-square"></i>
+            </a>
+        </div>
+    `;
+}
+
+function renderAllTools() {
+    const container = document.getElementById('toolsContainer');
+    let html = '';
+    for (const [key, cat] of Object.entries(categories)) {
+        const catTools = toolsDB.filter(t => t.cat === key);
+        html += `
+            <div class="category-section" id="${cat.id}" data-cat="${key}">
+                <div class="category-title">
+                    <div class="category-icon ${cat.class}"><i class="${cat.icon}"></i></div>
+                    <h3>${cat.title}</h3>
+                    <span class="count">${catTools.length} tools</span>
+                </div>
+                <div class="tools-grid">
+                    ${catTools.map(createToolCard).join('')}
+                </div>
+            </div>
+        `;
+    }
+    container.innerHTML = html;
+}
+
+// ===== FILTER BY CATEGORY =====
+function showCategory(cat) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    event.target.closest('.filter-btn').classList.add('active');
+    
+    document.querySelectorAll('.category-section').forEach(sec => {
+        if (cat === 'all' || sec.dataset.cat === cat) {
+            sec.classList.remove('hidden');
+        } else {
+            sec.classList.add('hidden');
+        }
+    });
+}
+
+// ===== SEARCH =====
+function filterTools() {
+    const query = document.getElementById('searchInput').value.toLowerCase().trim();
+    // Reset category filter to all
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    document.querySelector('.filter-btn').classList.add('active');
+    document.querySelectorAll('.category-section').forEach(s => s.classList.remove('hidden'));
+
+    document.querySelectorAll('.tool-card').forEach(card => {
+        const name = card.dataset.name;
+        const desc = card.dataset.desc;
+        if (!query || name.includes(query) || desc.includes(query)) {
+            card.style.display = '';
+        } else {
+            card.style.display = 'none';
+        }
+    });
+
+    // Hide empty categories
+    document.querySelectorAll('.category-section').forEach(sec => {
+        const visibleCards = sec.querySelectorAll('.tool-card:not([style*="display: none"])');
+        if (visibleCards.length === 0 && query) {
+            sec.classList.add('hidden');
+        }
+    });
+}
+
+// ===== NAVBAR SCROLL =====
+window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+    document.getElementById('backToTop').classList.toggle('visible', window.scrollY > 500);
+});
+
+// ===== INIT =====
+renderAllTools();
+</script>
+
+</body>
+</html>
